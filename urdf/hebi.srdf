@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<robot name="hebi">
+
+<!-- Group States -->
+<group_state name="home" group="all_legs">
+
+<joint name="lf_hip_joint" value="0.3"/>
+<joint name="lf_shoulder_joint" value="0"/>
+<joint name="lf_foot_pitch_joint" value="0"/>
+<joint name="lf_foot_roll_joint" value="0"/>
+<joint name="lf_extension_joint" value="0.15"/>
+<joint name="lf_wheel_front_joint" value="0"/>
+<joint name="lf_wheel_rear_joint" value="0"/>
+
+<joint name="lr_hip_joint" value="0.3"/>
+<joint name="lr_shoulder_joint" value="0"/>
+<joint name="lr_foot_pitch_joint" value="0"/>
+<joint name="lr_foot_roll_joint" value="0"/>
+<joint name="lr_extension_joint" value="0.15"/>
+<joint name="lr_wheel_front_joint" value="0"/>
+<joint name="lr_wheel_rear_joint" value="0"/>
+
+<joint name="rf_hip_joint" value="-0.3"/>
+<joint name="rf_shoulder_joint" value="0"/>
+<joint name="rf_foot_pitch_joint" value="0"/>
+<joint name="rf_foot_roll_joint" value="0"/>
+<joint name="rf_extension_joint" value="0.15"/>
+<joint name="rf_wheel_front_joint" value="0"/>
+<joint name="rf_wheel_rear_joint" value="0"/>
+
+
+<joint name="rr_hip_joint" value="-0.3"/>
+<joint name="rr_shoulder_joint" value="0"/>
+<joint name="rr_foot_pitch_joint" value="0"/>
+<joint name="rr_foot_roll_joint" value="0"/>
+<joint name="rr_extension_joint" value="0.15"/>
+<joint name="rr_wheel_front_joint" value="0"/>
+<joint name="rr_wheel_rear_joint" value="0"/>
+
+</group_state>
+
+
+</robot>

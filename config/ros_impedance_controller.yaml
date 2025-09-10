@@ -1,0 +1,100 @@
+﻿ros_impedance_controller:
+  type: ros_impedance_controller/Controller
+  joints:
+    - lf_hip_joint
+    - lf_shoulder_joint
+    - lf_extension_joint
+    - lf_foot_pitch_joint
+    - lf_foot_roll_joint
+    - lf_wheel_front_joint
+    - lf_wheel_rear_joint
+    - lr_hip_joint
+    - lr_shoulder_joint
+    - lr_extension_joint
+    - lr_foot_pitch_joint
+    - lr_foot_roll_joint
+    - lr_wheel_front_joint
+    - lr_wheel_rear_joint
+    - rf_hip_joint
+    - rf_shoulder_joint
+    - rf_extension_joint
+    - rf_foot_pitch_joint
+    - rf_foot_roll_joint
+    - rf_wheel_front_joint
+    - rf_wheel_rear_joint
+    - rr_hip_joint
+    - rr_shoulder_joint
+    - rr_extension_joint
+    - rr_foot_pitch_joint
+    - rr_foot_roll_joint
+    - rr_wheel_front_joint
+    - rr_wheel_rear_joint
+
+  gains:
+    lf_shoulder_joint: {p: 0.0, i: 0.0, d: 0}
+    lf_hip_joint: {p: 0.0, i: 0.0, d: 0}
+    lf_extension_joint: {p: 0.0, i: 0.0, d: 0}
+    lf_foot_pitch_joint: {p: 0.0, i: 0.0, d: 0}
+    lf_foot_roll_joint: {p: 0.0, i: 0.0, d: 0}
+    lf_wheel_front_joint: {p: 0.0, i: 0.0, d: 0}
+    lf_wheel_rear_joint: {p: 0.0, i: 0.0, d: 0}
+    lr_shoulder_joint: {p: 0.0, i: 0.0, d: 0}
+    lr_hip_joint: {p: 0.0, i: 0.0, d: 0}
+    lr_extension_joint: {p: 0.0, i: 0.0, d: 0}
+    lr_foot_pitch_joint: {p: 0.0, i: 0.0, d: 0}
+    lr_foot_roll_joint: {p: 0.0, i: 0.0, d: 0}
+    lr_wheel_front_joint: {p: 0.0, i: 0.0, d: 0}
+    lr_wheel_rear_joint: {p: 0.0, i: 0.0, d: 0}
+    rf_shoulder_joint: {p: 0.0, i: 0.0, d: 0}
+    rf_hip_joint: {p: 0.0, i: 0.0, d: 0}
+    rf_extension_joint: {p: 0.0, i: 0.0, d: 0}
+    rf_foot_pitch_joint: {p: 0.0, i: 0.0, d: 0}
+    rf_foot_roll_joint: {p: 0.0, i: 0.0, d: 0}
+    rf_wheel_front_joint: {p: 0.0, i: 0.0, d: 0}
+    rf_wheel_rear_joint: {p: 0.0, i: 0.0, d: 0}
+    rr_shoulder_joint: {p: 0.0, i: 0.0, d: 0}
+    rr_hip_joint: {p: 0.0, i: 0.0, d: 0}
+    rr_extension_joint: {p: 0.0, i: 0.0, d: 0}
+    rr_foot_pitch_joint: {p: 0.0, i: 0.0, d: 0}
+    rr_foot_roll_joint: {p: 0.0, i: 0.0, d: 0}
+    rr_wheel_front_joint: {p: 0.0, i: 0.0, d: 0}
+    rr_wheel_rear_joint: {p: 0.0, i: 0.0, d: 0}
+
+home:
+    lf_shoulder_joint: 0 
+    lf_hip_joint: 0
+    lf_extension_joint: 0 
+    lf_foot_pitch_joint: 0 
+    lf_foot_roll_joint: 0 
+    lf_wheel_front_joint: 0 
+    lf_wheel_rear_joint: 0 
+    lr_shoulder_joint: 0 
+    lr_hip_joint: 0
+    lr_extension_joint: 0 
+    lr_foot_pitch_joint: 0 
+    lr_foot_roll_joint: 0 
+    lr_wheel_front_joint: 0 
+    lr_wheel_rear_joint: 0 
+    rf_shoulder_joint: 0 
+    rf_hip_joint: 0
+    rf_extension_joint: 0 
+    rf_foot_pitch_joint: 0 
+    rf_foot_roll_joint: 0 
+    rf_wheel_front_joint: 0 
+    rf_wheel_rear_joint: 0 
+    rr_shoulder_joint: 0 
+    rr_hip_joint: 0
+    rr_extension_joint: 0 
+    rr_foot_pitch_joint: 0 
+    rr_foot_roll_joint: 0 
+    rr_wheel_front_joint: 0 
+    rr_wheel_rear_joint: 0 
+      
+      
+      
+      
+      
+      
+      
+      
+ 

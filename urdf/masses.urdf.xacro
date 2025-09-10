@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+<xacro:property name="mass_base_link" value="15.0"/>
+<xacro:property name="mass_hip" value="2.0"/>
+<xacro:property name="mass_shoulder" value="3.5"/>
+<xacro:property name="mass_leg" value="3.0"/>
+<xacro:property name="mass_leg_ext" value="2.0"/>
+<xacro:property name="mass_foot_pitch_link" value="0.5"/>
+<xacro:property name="mass_foot_mid" value="1.5"/>
+<xacro:property name="mass_foot_roll_link" value="0.5"/>
+<xacro:property name="mass_foot" value="1.5"/>
+<xacro:property name="mass_wheel" value="7.5"/>
+
+</robot>

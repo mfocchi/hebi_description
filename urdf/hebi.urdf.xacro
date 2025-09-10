@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="hebi">
+  <!-- blu è Z , verde è Y, rosso è X-->
+
+  <xacro:include filename="$(find hebi_description)/gazebo/gazebo.xacro">
+    <xacro:arg name="task_period" value="$(arg task_period)"/>
+  </xacro:include>
+
+  <xacro:include filename="$(find hebi_description)/urdf/leg.urdf.xacro"/>
+  <xacro:include filename="$(find hebi_description)/urdf/masses.urdf.xacro"/>  
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://hebi_description/meshes/chassis-no-collision.stl" scale="0.02 0.02 0.02"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 ${0}"/>
+      <material name="gray"><color rgba="0.5 0.5 0.5 1"/></material>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://hebi_description/meshes/chassis-no-collision.stl" scale="0.02 0.02 0.02"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 ${0}"/>
+    </collision>
+    <xacro:box_inertials length="0.6" width="0.3" height="0.15" mass="${mass_base_link}" 
+    origin_xyz="0 0 0.075" origin_rpy="0 0 0"/>
+  </link>
+
+  <!-- ================= Instantiate Legs ================= -->
+  <xacro:leg pos="lf" x="-0.15" y="0.25"  side="-1"/>
+  <xacro:leg pos="lr" x="-0.15" y="-0.25" side="-1"/>
+  <xacro:leg pos="rf" x="0.15"  y="0.25"  side="1"/>
+  <xacro:leg pos="rr" x="0.15"  y="-0.25" side="1"/>
+</robot>

@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<launch>
+     
+    <arg name="rviz_conf" default="$(find hebi_description)/rviz/conf.rviz"/>
+    <arg name="robot_name" default="hebi"/>
+    <arg name="task_period" default="0.001"/> 
+	
+	<arg name="load_force_sensors" default="false"/>
+
+     <!-- send the robot XML to param server -->
+    <param name="robot_description" command="$(find xacro)/xacro '$(find hebi_description)/urdf/$(arg robot_name).urdf.xacro' task_period:=$(arg task_period)"/>
+
+    <param name="robot_semantic_description" command="$(find xacro)/xacro '$(find hebi_description)/urdf/$(arg robot_name).srdf' " />
+
+
+
+</launch>

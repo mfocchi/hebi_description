@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+<!-- Cylinder inertia macro -->
+<xacro:macro name="cylinder_inertials" params="mass radius length origin_xyz origin_rpy">
+  <!-- Inertias (axis aligned with z) -->
+  <xacro:property name="ixx" value="${(1.0/12.0) * mass * (3*radius*radius + length*length)}"/>
+  <xacro:property name="iyy" value="${ixx}"/>
+  <xacro:property name="izz" value="${0.5 * mass * radius * radius}"/>
+
+  <inertial>
+    <mass value="${mass}"/>
+    <origin xyz="${origin_xyz}" rpy="${origin_rpy}"/>
+    <inertia ixx="${ixx}" ixy="0.00" ixz="0.00"
+             iyy="${iyy}" iyz="0.00"
+             izz="${izz}"/>
+  </inertial>
+</xacro:macro>
+
+<!-- Box inertia macro -->
+<!-- width along x, length along y, height along z -->
+<xacro:macro name="box_inertials" params="mass width length height origin_xyz origin_rpy">
+  <!-- Inertias (axis aligned with box sides, height along z) -->
+  <xacro:property name="ixx" value="${(1.0/12.0) * mass * (length*length + height*height)}"/>
+  <xacro:property name="iyy" value="${(1.0/12.0) * mass * (width*width + height*height)}"/>
+  <xacro:property name="izz" value="${(1.0/12.0) * mass * (width*width + length*length)}"/>
+
+  <inertial>
+    <mass value="${mass}"/>
+    <origin xyz="${origin_xyz}" rpy="${origin_rpy}"/>
+    <inertia ixx="${ixx}" ixy="0.00" ixz="0.00"
+             iyy="${iyy}" iyz="0.00"
+             izz="${izz}"/>
+  </inertial>
+</xacro:macro>
+
+</robot>

@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<sdf version="1.4">
+  <world name="no_gravity_world">
+
+    <!-- Disable gravity by setting vector to 0 0 0 -->
+    <gravity>0 0 0</gravity>
+
+    <!-- Normal physics engine (ODE), but gravity is zero -->
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <!-- Add a light so you can see things -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Add a ground plane (optional) -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+  </world>
+</sdf>
