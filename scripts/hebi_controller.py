@@ -366,39 +366,39 @@ def postural_task(B_front, B_rear, L_left, L_right, diag_12, diag_03):
     dx_f0[0] = dx_f_01_y + dx_f_02_x + dx_f_03
     
     # Leg 1
-    dist_10 = p.W_contacts[1] - p.W_contacts[0]
+    #dist_10 = p.W_contacts[1] - p.W_contacts[0]
     dist_13 = p.W_contacts[3] - p.W_contacts[1]
     dist_12 = p.W_contacts[1] - p.W_contacts[2]
-    n_10 = dist_10 / np.linalg.norm(dist_10)
+    #n_10 = dist_01 / np.linalg.norm(dist_01)
     n_13 = dist_13 / np.linalg.norm(dist_13)
     n_12 = dist_12 / np.linalg.norm(dist_12)
-    dx_f_10_y = n_10 * (L_left - np.linalg.norm(dist_10))
+    dx_f_10_y = - n_01 * (L_left - np.linalg.norm(dist_01))
     dx_f_13_x = n_13 * (B_rear - np.linalg.norm(dist_13))
     dx_f_12 = n_12 * (diag_12 - np.linalg.norm(dist_12))
     dx_f0[1] = dx_f_10_y + dx_f_13_x + dx_f_12
 
     # Leg 2
-    dist_20 = p.W_contacts[2] - p.W_contacts[0]
+    #dist_20 = p.W_contacts[2] - p.W_contacts[0]
     dist_23 = p.W_contacts[2] - p.W_contacts[3]
-    dist_21 = p.W_contacts[2] - p.W_contacts[1]
-    n_20 = dist_20 / np.linalg.norm(dist_20)
+    #dist_21 = p.W_contacts[2] - p.W_contacts[1]
+    #n_20 = dist_20 / np.linalg.norm(dist_20)
     n_23 = dist_23 / np.linalg.norm(dist_23)
-    n_21 = dist_21 / np.linalg.norm(dist_21)
-    dx_f_20_y = n_20 * (L_right - np.linalg.norm(dist_20))
+    #n_21 = dist_21 / np.linalg.norm(dist_21)
+    dx_f_20_y = - n_02 * (L_right - np.linalg.norm(dist_02))
     dx_f_23_x = n_23 * (B_rear - np.linalg.norm(dist_23))
-    dx_f_21 = n_21 * (diag_12 - np.linalg.norm(dist_21))
+    dx_f_21 = - n_12 * (diag_12 - np.linalg.norm(dist_12))
     dx_f0[2] = dx_f_20_y + dx_f_23_x + dx_f_21
 
     # Leg 3
-    dist_32 = p.W_contacts[3] - p.W_contacts[2]
-    dist_31 = p.W_contacts[3] - p.W_contacts[1]
-    dist_30 = p.W_contacts[3] - p.W_contacts[0]
-    n_32 = dist_32 / np.linalg.norm(dist_32)
-    n_31 = dist_31 / np.linalg.norm(dist_31)
-    n_30 = dist_30 / np.linalg.norm(dist_30)
-    dx_f_32_y = n_31 * (L_right - np.linalg.norm(dist_31))
-    dx_f_31_x = n_32 * (B_rear - np.linalg.norm(dist_32))
-    dx_f_30 = n_30 * (diag_03 - np.linalg.norm(dist_30))
+    #dist_32 = p.W_contacts[3] - p.W_contacts[2]
+    #dist_31 = p.W_contacts[3] - p.W_contacts[1]
+    #dist_30 = p.W_contacts[3] - p.W_contacts[0]
+    #n_32 = dist_32 / np.linalg.norm(dist_32)
+    #n_31 = dist_31 / np.linalg.norm(dist_31)
+    #n_30 = dist_30 / np.linalg.norm(dist_30)
+    dx_f_32_y = - n_13 * (L_right - np.linalg.norm(dist_13))
+    dx_f_31_x = - n_23 * (B_rear - np.linalg.norm(dist_23))
+    dx_f_30 = - n_03 * (diag_03 - np.linalg.norm(dist_03))
     dx_f0[3] = dx_f_32_y + dx_f_31_x + dx_f_30
 
     for i in range(4):
@@ -441,221 +441,141 @@ def talker(p):
     # loop frequency
     p.rate = ros.Rate(1 / conf.robot_params[p.robot_name]['dt'])
 
-    #init joints
+    # init joints
     p.q_des = np.copy(p.q_des_q0)
-    #p.recorder.start_recording_srv()
-
-    #generate reference
-    v_ol = np.linspace(0.4, 0.4, np.int32(200. / conf.robot_params[p.robot_name]['dt']))
-    omega_ol = np.linspace(0.2, 0.2, np.int32(200. / conf.robot_params[p.robot_name]['dt']))
-    p.des_x = p.p0[0]  # +0.1
-    p.des_y = p.p0[1]  # +0.1
-    p.des_theta = p.p0[2]  # +0.1
-    # p.traj = Trajectory(ModelsList.UNICYCLE, p.des_x, p.des_y, p.des_theta, DT=conf.robot_params[p.robot_name]['dt'], v=v_ol, omega=omega_ol)
-
-    for i in range(len(p.joint_names)):
-        print(f"{i}: {p.joint_names[i]}")
-    for i in range(len(p.wheel_indexes)):
-        print(f"{i}: {p.wheel_indexes[i]}")
-    for i in range(len(p.suspention_indexes)):
-        print(f"{i}: {p.suspention_indexes[i]}")
 
     skip_first = True
     init_postural = False
     h_prec = 0
-    while not ros.is_shutdown():
-        p.updateKinematics()
 
-        p.qd_des = np.zeros(p.robot.na)
+    try:
+        joy = MovementController()
+        p.joy = joy
+        joy.start()
+        
+        while not ros.is_shutdown():
+            p.updateKinematics()
 
-        p.v_d = p.joy.target_speed
-        p.omega_d = p.joy.target_rotation
+            p.qd_des = np.zeros(p.robot.na)
 
-        p.application_point, normal_vector = p.compute_ground_normal()
-        h = abs(p.basePoseW[2] - p.application_point[2])
+            p.v_d = p.joy.target_speed
+            p.omega_d = p.joy.target_rotation
 
-        if not skip_first:
-            if not init_postural:
-                init_postural = True
-                B_front = abs(p.W_contacts[0][0] - p.W_contacts[2][0])
-                B_rear = abs(p.W_contacts[1][0] - p.W_contacts[3][0])
-                L_left = abs(p.W_contacts[0][1] - p.W_contacts[1][1])
-                L_right = abs(p.W_contacts[2][1] - p.W_contacts[3][1])
-                diag_12 = np.linalg.norm(p.W_contacts[1] - p.W_contacts[2])
-                diag_03 = np.linalg.norm(p.W_contacts[0] - p.W_contacts[3])
+            p.application_point, normal_vector = p.compute_ground_normal()
+            h = abs(p.basePoseW[2] - p.application_point[2])
 
-            # Controller 1
-            w_wheels = p.mapToWheels(p.v_d, p.omega_d)
-            w_wheels = np.repeat(w_wheels, 2)
+            if not skip_first:
+                if not init_postural:
+                    init_postural = True
+                    B_front = abs(p.W_contacts[0][0] - p.W_contacts[2][0])
+                    B_rear = abs(p.W_contacts[1][0] - p.W_contacts[3][0])
+                    L_left = abs(p.W_contacts[0][1] - p.W_contacts[1][1])
+                    L_right = abs(p.W_contacts[2][1] - p.W_contacts[3][1])
+                    diag_12 = np.linalg.norm(p.W_contacts[1] - p.W_contacts[2])
+                    diag_03 = np.linalg.norm(p.W_contacts[0] - p.W_contacts[3])
 
-            # p.normals, ds = p.get_leg_wheel_plane_normals()
+                # Controller 1
+                w_wheels = p.mapToWheels(p.v_d, p.omega_d)
+                w_wheels = np.repeat(w_wheels, 2)
 
-            # if p.joy.snapshot_request == True:
-            #     print("Snapshot requested, plotting link frames...")
-            #     p.plot_link_frames()
+                p.qd_des[p.wheel_indexes] = w_wheels
 
-            p.qd_des[p.wheel_indexes] = w_wheels
-            # print(p.W_contacts)
+                # Controller 2
+                h_des = p.joy.h_des
+                dh = (h - h_prec) / conf.robot_params[p.robot_name]['dt']
 
-            # Controller 2
-            # Start of w_dx_b_des
-            h_des = p.joy.h_des
-            dh = (h - h_prec) / conf.robot_params[p.robot_name]['dt']
+                K_p_h = p.joy.K_p_h
+                K_d_h = p.joy.K_d_h
+                p.w_height_task = np.array([0, 0, K_p_h * (h_des - h) - K_d_h * (dh)]).reshape(-1, 1)
 
-            # print(f"desired height: {h_des}")
-            # print(f"actual height: {h}")
+                K_p_w = p.joy.K_p_w
+                K_d_w = p.joy.K_d_w
+                SK_p = np.diag([K_p_w, K_p_w, 0])
+                SK_d = np.diag([K_d_w, K_d_w, 0])
 
-            # A) height control task
-            K_p_h = p.joy.K_p_h
-            K_d_h = p.joy.K_d_h
-            p.w_height_task = np.array([0, 0, K_p_h * (h_des - h) - K_d_h * (dh)]).reshape(-1, 1)
+                p.w_R_des = np.diag([normal_vector[0], normal_vector[1], normal_vector[2]])
 
-            # print(w_dx_b_des)
+                ground_angle = np.arctan2(normal_vector[1], normal_vector[0])
+                if ground_angle <= np.pi / 12:
+                    p.w_R_des = np.diag([1.0, 1.0, 1.0])
 
-            # B) orientation control task
-            # Start of w_w_b_des
-            K_p_w = p.joy.K_p_w
-            K_d_w = p.joy.K_d_w
-            SK_p = np.diag([K_p_w, K_p_w, 0])
-            SK_d = np.diag([K_d_w, K_d_w, 0])
-            #debug orientation controller
-            #w_R_des = p.math_utils.eul2Rot(np.array([0.1,0 ,0.]))
+                e = p.b_R_w @ p.w_R_des
+                b_e = (1. / 2.) * np.array([e[2, 1] - e[1, 2], e[0, 2] - e[2, 0], e[1, 0] - e[0, 1]]).reshape(-1, 1)
+                w_e = p.b_R_w.T @ b_e
+                p.w_orient_task = SK_p @ w_e - SK_d @ p.baseTwistW[3:6].reshape(-1, 1)
 
-            p.w_R_des = np.diag([normal_vector[0], normal_vector[1], normal_vector[2]])  # TO FIX with rodriguez formula
+                J_b = np.zeros((12, 6))
+                p.baseTwist_des = np.concatenate((p.height_task_flag * p.w_height_task, p.orient_task_flag * p.w_orient_task))
 
-            ground_angle = np.arctan2(normal_vector[1], normal_vector[0])
-            if ground_angle <= np.pi/12:
-                p.w_R_des = np.diag([1.0, 1.0, 1.0])
+                for i in range(len(p.W_contacts)):
+                    J_b[3 * i:(3 * i) + 3, :] = np.hstack((-np.eye(3), skew(p.W_contacts[i] - p.basePoseW[0:3])))
 
-            e = p.b_R_w @ p.w_R_des
-            # p.b_R_W or basePoseW[:3]
-            b_e = (1./2.) * np.array([e[2, 1] - e[1, 2], e[0, 2] - e[2, 0], e[1, 0] - e[0, 1]]).reshape(-1, 1)
-            w_e =p.b_R_w.T @ b_e
-            p.w_orient_task = SK_p @ w_e - SK_d @ p.baseTwistW[3:6].reshape(-1, 1)
-            # print("w_dx_b_des: ", w_dx_b_des, "w_w_b_des: ", w_w_b_des)
+                w_dx_bf = J_b @ p.baseTwist_des
 
+                dx_f0 = postural_task(B_front, B_rear, L_left, L_right, diag_12, diag_03)
+                dx_f0 = np.concatenate(dx_f0).reshape(-1, 1)
 
+                w_dx_b_des = p.baseTwist_des
+                w_dx_f = compute_null_space_velocity(J_b, w_dx_b_des, dx_f0)
 
-            # Start of w_dx_bf
-            w_x_bf = []
+                w_dx_bf += w_dx_f
 
-            J_b = np.zeros((12,6))
-            # desired base twist
-            p.baseTwist_des = np.concatenate((p.height_task_flag * p.w_height_task, p.orient_task_flag * p.w_orient_task))
+                J_bT = np.zeros((6, 12))
+                for i in range(len(p.W_contacts)):
+                    J_bT[:, 3 * i:(3 * i) + 3] = np.vstack((np.eye(3), skew(p.W_contacts[i] - p.basePoseW[0:3])))
 
-            # compute the mapping jacobian from base twist to feet velocitier
-            for i in range(len(p.W_contacts)):
-                J_b[3*i:(3*i)+3, :] =np.hstack((-np.eye(3) , skew(p.W_contacts[i] - p.basePoseW[0:3]) ))
-            # compute des feet velocities
-            w_dx_bf = J_b @ p.baseTwist_des
+                f_g = np.linalg.pinv(J_bT) @ np.array([0., 0., p.robot.robotMass * 9.81, 0, 0, 0])
 
-            # Compute the desired feet velocities in the null space
-            dx_f0 = postural_task(B_front, B_rear, L_left, L_right, diag_12, diag_03)
-            dx_f0 = np.concatenate(dx_f0).reshape(-1, 1)
-            
-            
+                dq_leg = [None] * 4
+                tau_ffwd = [np.zeros(3) for _ in range(4)]
 
-            w_dx_b_des = p.baseTwist_des  # Desired base twist
-            w_dx_f = compute_null_space_velocity(J_b, w_dx_b_des, dx_f0)
-            
-            # Add the null space velocity to the primary task velocity
-            w_dx_bf += w_dx_f
-            
-            J_bT = np.zeros((6, 12))
-            # jacobian to map force
-            for i in range(len(p.W_contacts)):
-                J_bT[:,3*i:(3*i)+3] =np.vstack((np.eye(3) , skew(p.W_contacts[i] - p.basePoseW[0:3]) ))
+                for i in range(4):
+                    J_f_menouno_i = np.linalg.pinv(p.J[i])
 
-            # map gravity compensation into ground reaction forces (f_g is 12 dim)
-            f_g =  np.linalg.pinv(J_bT) @ np.array([0., 0., p.robot.robotMass*9.81, 0,0,0])
+                    range_start = i * 3
+                    range_end = (i + 1) * 3
 
-            dq_leg    = [None] * 4
-            tau_ffwd  = [np.zeros(3) for _ in range(4)]
+                    dq_leg[i] = J_f_menouno_i @ w_dx_bf[range_start:range_end]
+                    dq_leg[i] = dq_leg[i].reshape(-1, 1)
 
+                    tau_ffwd[i] = -(p.J[i].T @ f_g[range_start:range_end]).reshape(-1, 1) + p.h_joints[i * 7:(i + 1) * 7].reshape(-1, 1)
 
-            for i in range(4):
-                #print("W_contacts:", p.W_contacts)
-                #print("Number of J:", len(p.J))
-                #print("Shape of each J[i]:", [Ji.shape for Ji in p.J])
-                #print(f"J[{i}]: {p.J[i]}")
-                J_f_menouno_i = np.linalg.pinv(p.J[i])
-               
+                for i in range(4):
+                    p.qd_des[0 + i * p.joints_per_leg] = dq_leg[i][0]
+                    p.qd_des[1 + i * p.joints_per_leg] = dq_leg[i][1]
+                    p.qd_des[2 + i * p.joints_per_leg] = dq_leg[i][2]
 
-                range_start = i * 3
-                range_end   = (i + 1) * 3
+                    p.tau_ffwd[0 + i * p.joints_per_leg] = tau_ffwd[i][0]
+                    p.tau_ffwd[1 + i * p.joints_per_leg] = tau_ffwd[i][1]
+                    p.tau_ffwd[2 + i * p.joints_per_leg] = tau_ffwd[i][2]
 
-                # dq = {hip, shoulder, extension}
-                dq_leg[i] = J_f_menouno_i @ w_dx_bf[range_start:range_end]
-                
-                #print(f"the i is {i} and dq_leg[i]: {dq_leg[i]}")
-                dq_leg[i] = dq_leg[i].reshape(-1, 1)
-                #print(f"dq_leg[{i}]: {dq_leg[i].shape}")
-                #print("i: ", i, "dq_leg[i]: ", dq_leg[i])
-                # Check if is 9.81 or -9.81
-                # compute gravity compensation
-                h_leg = p.h_joints[i*7:(i+1)*7]
+            else:
+                skip_first = False
 
-                # better approx
-                tau_ffwd[i] = -(p.J[i].T @ f_g[range_start:range_end]).reshape(-1, 1) + p.h_joints[i * 7:(i + 1) * 7].reshape(-1, 1)
+            h_prec = h
 
-                # rude approx valid only for flat terrain
-                # f_g = np.array([0, 0, p.robot.robotMass * 9.81 / 4]).reshape(-1, 1)
-                # tau_ffwd[i] = -(p.J[i].T @ f_g/4).reshape(-1, 1) + p.h_joints[i * 7:(i + 1) * 7].reshape(-1, 1)
+            p.q_des = p.q_des + p.qd_des * conf.robot_params[p.robot_name]['dt']
 
-            # Update desired joint velocities
+            p.send_des_jstate(p.q_des, p.qd_des, p.tau_ffwd)
+            p.ros_pub.publishVisual(delete_markers=False)
 
+            p.logData()
 
-            for i in range(4):
-                p.qd_des[0 + i * p.joints_per_leg] = dq_leg[i][0] # Hip
-                p.qd_des[1 + i * p.joints_per_leg] = dq_leg[i][1] # Shoulder
-                p.qd_des[2 + i * p.joints_per_leg] = dq_leg[i][2] # Extension
+            p.rate.sleep()
+            p.time = np.round(p.time + np.array([conf.robot_params[p.robot_name]['dt']]), 4)
 
-                p.tau_ffwd[0 + i * p.joints_per_leg] = tau_ffwd[i][0] # Hip
-                p.tau_ffwd[1 + i * p.joints_per_leg] = tau_ffwd[i][1] # Shoulder
-                p.tau_ffwd[2 + i * p.joints_per_leg] = tau_ffwd[i][2] # Extension
-                
-        else:
-            skip_first = False
-
-        h_prec = h
-
-
-        #integrate position
-        # p.qd_des = np.zeros(p.robot.na)
-        p.q_des = p.q_des + p.qd_des * conf.robot_params[p.robot_name]['dt']
-
-        p.send_des_jstate(p.q_des, p.qd_des, p.tau_ffwd)
-        p.ros_pub.publishVisual(delete_markers=False)
-
-        # log variables
-        p.logData()
-
-        # wait for synconization of the control loop
-        p.rate.sleep()
-        p.time = np.round(p.time + np.array([conf.robot_params[p.robot_name]['dt']]), 4)  # to avoid issues of dt 0.0009999
-
-    joy.stop()
-    #if p.SAVE_BAGS:
-    #p.recorder.stop_recording_srv()
-
+    except (ros.ROSInterruptException, ros.service.ServiceException, KeyboardInterrupt):
+        print("Shutting down...")
+        ros.signal_shutdown("killed")
+        p.deregister_node()
+        joy.stop()
 
 if __name__ == '__main__':
-    joy = MovementController()
 
     p = HebiSimulator(robotName)
-    p.joy = joy
 
-    joy.start()
-    
-    try:
-        talker(p)
-    except (ros.ROSInterruptException, ros.service.ServiceException):
-        print("EXCEPTION RAISED")
-    ros.signal_shutdown("killed")
-    p.deregister_node()
-
-    joy.stop()
-
+    talker(p)
+        
     if conf.plotting:
         print("Plotting")
         p.plotData()

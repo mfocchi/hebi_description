@@ -1,6 +1,6 @@
 import pygame
 import threading
-import rospy as ros
+import sys
 import numpy as np
 
 RETURN_SPEED = 0.5
